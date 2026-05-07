@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Tajawal:wght@300;400;700&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --accent: #238636;
+    --accent-hover: #2ea043;
+    --blue: #388bfd;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --yellow: #d29922;
+    --red: #f85149;
+    --purple: #bc8cff;
+    --cyan: #79c0ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(56,139,253,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,139,253,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* Glows */
+  .glow-1 {
+    position: fixed;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(35,134,54,0.12) 0%, transparent 70%);
+    top: -150px; right: -150px;
+    border-radius: 50%;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .glow-2 {
+    position: fixed;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(56,139,253,0.1) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    border-radius: 50%;
+    animation: drift 10s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift { from { transform: translate(0,0); } to { transform: translate(30px, 20px); } }
+
+  /* LOGIN PAGE */
+  #loginPage {
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--blue), var(--purple));
+  }
+
+  .brand-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, #1a1f2e, #0d1117);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    font-size: 28px;
+    box-shadow: 0 0 30px rgba(56,139,253,0.2);
+  }
+
+  .login-card h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .login-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .google-btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .google-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(56,139,253,0.1), rgba(35,134,54,0.1));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .google-btn:hover {
+    border-color: var(--blue);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(56,139,253,0.2);
+  }
+
+  .google-btn:hover::before { opacity: 1; }
+
+  .google-btn:active { transform: translateY(0); }
+
+  .google-logo {
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: #4285F4;
+  }
+
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 24px 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+  .footer-text {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .footer-text span {
+    color: var(--blue);
+    cursor: pointer;
+  }
+
+  /* MODAL */
+  #welcomeModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  #welcomeModal.active {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .modal-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-header {
+    position: relative;
+    padding: 36px 40px 28px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(35,134,54,0.05), rgba(56,139,253,0.05));
+  }
+
+  .modal-header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--blue), var(--purple));
+    border-radius: 20px 20px 0 0;
+  }
+
+  .welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(35,134,54,0.15);
+    border: 1px solid rgba(35,134,54,0.3);
+    color: var(--accent-hover);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .modal-header h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .modal-header p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .close-btn:hover {
+    background: rgba(248,81,73,0.1);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .modal-body {
+    padding: 32px 40px 40px;
+  }
+
+  /* VS Code Info Sections */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title:first-of-type { margin-top: 0; }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Hero VS Code card */
+  .vscode-hero {
+    background: linear-gradient(135deg, #1e1e2e, #0d0d1a);
+    border: 1px solid rgba(0,122,204,0.3);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vscode-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,122,204,0.05), rgba(188,140,255,0.05));
+  }
+
+  .vscode-icon-big {
+    font-size: 56px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 20px rgba(0,122,204,0.5));
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(0,122,204,0.4)); }
+    50% { filter: drop-shadow(0 0 30px rgba(0,122,204,0.7)); }
+  }
+
+  .vscode-hero-text h3 {
+    font-size: 20px;
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .vscode-hero-text p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .version-tag {
+    background: rgba(0,122,204,0.15);
+    border: 1px solid rgba(0,122,204,0.3);
+    color: #79c0ff;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  /* Feature grid */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .feature-card:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  .feature-icon { font-size: 22px; margin-bottom: 8px; }
+
+  .feature-card h4 {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .feature-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Shortcuts */
+  .shortcuts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .shortcut-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .shortcut-item span:first-child {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .kbd-group {
+    display: flex;
+    gap: 4px;
+  }
+
+  kbd {
+    background: #21262d;
+    border: 1px solid #444c56;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+
+  /* Extensions */
+  .extensions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .ext-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .ext-item:hover { border-color: rgba(188,140,255,0.4); }
+
+  .ext-badge {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .ext-info { flex: 1; }
+
+  .ext-info h4 {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .ext-info p {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .ext-stars {
+    color: var(--yellow);
+    font-size: 11px;
+  }
+
+  /* CTA */
+  .cta-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+
+  .cta-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(35,134,54,0.3);
+  }
+
+  /* Code snippet */
+  .code-block {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    overflow-x: auto;
+  }
+
+  .code-block .comment { color: #6e7681; }
+  .code-block .keyword { color: var(--purple); }
+  .code-block .string { color: #a5d6ff; }
+  .code-block .func { color: var(--cyan); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="glow-1"></div>
+<div class="glow-2"></div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="brand-icon">⚡</div>
+    <h1>مرحباً بك</h1>
+    <p>سجّل دخولك باستخدام حساب Google للوصول إلى لوحة التحكم وملفاتك.</p>
+
+    <button class="google-btn" onclick="loginWithGoogle()">
+      <div class="google-logo">G</div>
+      متابعة مع Google
+    </button>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-text">آمن ومشفّر</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="footer-text">
+      بالمتابعة، أنت توافق على
+      <span>الشروط والأحكام</span>
+      و<span>سياسة الخصوصية</span>
+    </p>
+  </div>
+</div>
+
+<!-- WELCOME MODAL -->
+<div id="welcomeModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()" title="إغلاق">✕</button>
+      <div class="welcome-badge">✓ &nbsp;تم تسجيل الدخول بنجاح</div>
+      <h2>🎉 أهلاً وسهلاً!</h2>
+      <p>تم تسجيل دخولك بنجاح. فيما يلي كل ما تحتاج معرفته عن <strong style="color:var(--text)">Visual Studio Code</strong> — محرر الكود الأقوى والأكثر انتشاراً في العالم.</p>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Hero -->
+      <div class="vscode-hero">
+        <div class="vscode-icon-big">💙</div>
+        <div class="vscode-hero-text">
+          <h3>Visual Studio Code</h3>
+          <p>محرر كود مفتوح المصدر طوّرته Microsoft. خفيف، سريع، وقوي — يدعم مئات لغات البرمجة بشكل مدمج.</p>
+          <span class="version-tag">v1.89 — May 2024</span>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="section-title">المميزات الرئيسية</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h4>IntelliSense</h4>
+          <p>إكمال تلقائي ذكي للكود يعتمد على السياق والمكتبات</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🐞</div>
+          <h4>Debugging متكامل</h4>
+          <p>مصحّح أخطاء مدمج يدعم Breakpoints و Watch variables</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <h4>الإضافات</h4>
+          <p>أكثر من 50,000 إضافة مجانية في الـ Marketplace</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🐙</div>
+          <h4>Git مدمج</h4>
+          <p>إدارة كاملة للـ Version Control من داخل المحرر</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖥️</div>
+          <h4>Terminal مدمج</h4>
+          <p>تيرمنال كامل بداخل المحرر بدون الحاجة لتطبيق خارجي</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h4>Remote Development</h4>
+          <p>تطوير على سيرفرات بعيدة أو داخل Docker مباشرةً</p>
+        </div>
+      </div>
+
+      <!-- Shortcuts -->
+      <div class="section-title">اختصارات لوحة المفاتيح الأساسية</div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item">
+          <span>فتح Command Palette</span>
+          <div class="kbd-group"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span>بحث في الملفات</span>
+          <div class="kbd-group"><kbd>Ctrl</kbd><kbd>P</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span>فتح Terminal</span>
+          <div class="kbd-group"><kbd>Ctrl</kbd><kbd>`</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span>تعليق / إلغاء تعليق</span>
+          <div class="kbd-group"><kbd>Ctrl</kbd><kbd>/</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span>حفظ الملف</span>
+          <div class="kbd-group"><kbd>Ctrl</kbd><kbd>S</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span>Format الكود</span>
+          <div class="kbd-group"><kbd>Shift</kbd><kbd>Alt</kbd><kbd>F</kbd></div>
+        </div>
+      </div>
+
+      <!-- Code snippet -->
+      <div class="section-title">مثال: كود JavaScript</div>
+      <div class="code-block">
+        <div><span class="comment">// مثال على دالة Async في VS Code</span></div>
+        <div><span class="keyword">const</span> fetchData = <span class="keyword">async</span> (url) => {</div>
+        <div>&nbsp;&nbsp;<span class="keyword">try</span> {</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">const</span> res = <span class="keyword">await</span> <span class="func">fetch</span>(<span class="string">`${url}/api/data`</span>);</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="keyword">await</span> res.<span class="func">json</span>();</div>
+        <div>&nbsp;&nbsp;} <span class="keyword">catch</span> (err) {</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;console.<span class="func">error</span>(<span class="string">'خطأ:'</span>, err);</div>
+        <div>&nbsp;&nbsp;}</div>
+        <div>};</div>
+      </div>
+
+      <!-- Extensions -->
+      <div class="section-title">إضافات يُنصح بها</div>
+      <div class="extensions-list">
+        <div class="ext-item">
+          <span class="ext-badge">🤖</span>
+          <div class="ext-info">
+            <h4>GitHub Copilot</h4>
+            <p>مساعد ذكاء اصطناعي يكتب الكود معك تلقائياً</p>
+          </div>
+          <span class="ext-stars">★★★★★</span>
+        </div>
+        <div class="ext-item">
+          <span class="ext-badge">🎨</span>
+          <div class="ext-info">
+            <h4>Prettier</h4>
+            <p>تنسيق تلقائي للكود بشكل موحد واحترافي</p>
+          </div>
+          <span class="ext-stars">★★★★★</span>
+        </div>
+        <div class="ext-item">
+          <span class="ext-badge">🔍</span>
+          <div class="ext-info">
+            <h4>ESLint</h4>
+            <p>كشف الأخطاء البرمجية في JavaScript فوراً</p>
+          </div>
+          <span class="ext-stars">★★★★☆</span>
+        </div>
+        <div class="ext-item">
+          <span class="ext-badge">🐳</span>
+          <div class="ext-info">
+            <h4>Docker Extension</h4>
+            <p>إدارة Containers و Images مباشرة من VS Code</p>
+          </div>
+          <span class="ext-stars">★★★★☆</span>
+        </div>
+      </div>
+
+      <button class="cta-btn" onclick="closeModal()">ابدأ الاستكشاف 🚀</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+  const supabaseUrl = 'https://krslargbbkuwmzgybetz.supabase.co'
+  const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtyc2xhcmdiYmt1d216Z3liZXR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNjE5MDgsImV4cCI6MjA5MzczNzkwOH0.EcUKe2AdfAAFGHwYi93TFydH3DFrNthMIibqWLsfaLU'
+
+  const supabase = createClient(supabaseUrl, supabaseKey)
+
+  window.loginWithGoogle = async function() {
+    // Check for returning session (OAuth redirect)
+    const { data: { session } } = await supabase.auth.getSession()
+    
+    if (session) {
+      showWelcome();
+      return;
+    }
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.href
+      }
+    })
+    if (error) alert(error.message)
+  }
+
+  // Check on load if user just returned from OAuth
+  window.addEventListener('load', async () => {
+    const { data: { session } } = await supabase.auth.getSession()
+    if (session) showWelcome();
+  })
+
+  function showWelcome() {
+    const modal = document.getElementById('welcomeModal');
+    modal.classList.add('active');
+  }
+
+  window.closeModal = function() {
+    document.getElementById('welcomeModal').classList.remove('active');
+  }
+
+  // Demo: click button shows modal directly (for preview purposes)
+  window.loginWithGoogle = async function() {
+    showWelcome();
+  }
+</script>
+</body>
+</html>
